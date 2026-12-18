@@ -1,0 +1,1 @@
+{"title": "Лимит синхронизации папок", "scope": "public", "tenant_id": null, "source_kind": "manual", "document_id": "demo_sync_limits", "version": 1, "status": "current", "text": "Тестовый документ для проверки обновления. Синхронизация одной папки ограничена 2000 файлов. Код версии SYNC-OLD-1."}

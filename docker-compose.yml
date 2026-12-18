@@ -1,0 +1,126 @@
+name: nimbus-hw3-revised
+
+x-common-env: &common-env
+  NIMBUS_TOKENS: ${NIMBUS_TOKENS:?run make env}
+  ADMIN_TOKEN: ${ADMIN_TOKEN:?run make env}
+
+services:
+  postgres:
+    image: postgres:16.4-bookworm
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus}
+      POSTGRES_DB: nimbus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    volumes:
+      - qdrant:/qdrant/storage
+    ports:
+      - "127.0.0.1:16333:6333"
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    user: "0"
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      SPAN_STORAGE_TYPE: badger
+      BADGER_EPHEMERAL: "false"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+    volumes:
+      - jaeger:/badger
+    ports:
+      - "127.0.0.1:26686:16686"
+      - "127.0.0.1:14318:4318"
+    restart: unless-stopped
+
+  domain:
+    image: nimbus-hw3-revised:local
+    pull_policy: never
+    command: ["uvicorn", "domain.service:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *common-env
+      DOMAIN_DB: /data/domain.db
+      DOMAIN_STATE: /srv/data/service_state.json
+    volumes:
+      - domain:/data
+      - ./data:/srv/data:ro
+    ports:
+      - "127.0.0.1:18001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: nimbus-hw3-revised:local
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      domain:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      APP_CONFIG: ${APP_CONFIG:-baseline}
+      DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/nimbus
+      QDRANT_URL: http://qdrant:6333
+      DOMAIN_URL: http://domain:8001
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      ALLOW_TEST_NAMESPACES: ${ALLOW_TEST_NAMESPACES:-true}
+    volumes:
+      - ./data:/srv/data:ro
+    ports:
+      - "127.0.0.1:18000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  runner:
+    image: nimbus-hw3-revised:local
+    pull_policy: never
+    profiles: ["tools"]
+    environment:
+      <<: *common-env
+      APP_URL: http://app:8000
+      DOMAIN_URL: http://domain:8001
+      JAEGER_URL: http://jaeger:16686
+      DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/nimbus_test
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_PREFIX: test_
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      ALLOW_TEST_NAMESPACES: "true"
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes:
+      - ./data:/srv/data:ro
+      - ./results:/srv/results
+      - ./reports:/srv/reports
+
+volumes:
+  pgdata:
+  qdrant:
+  jaeger:
+  domain:

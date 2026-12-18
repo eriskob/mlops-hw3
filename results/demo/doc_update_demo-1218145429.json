@@ -1,0 +1,107 @@
+{
+ "corpus": "demo-1218145429",
+ "query": "лимит синхронизации одной папки",
+ "steps": [
+  {
+   "step": "index v1",
+   "index": {
+    "documents": 1,
+    "embedded_chunks": 1,
+    "skipped_unchanged": 0,
+    "removed_points": 0,
+    "points_total": 1,
+    "points_current": 1
+   },
+   "dense": [
+    [
+     "demo_sync_limits",
+     1
+    ]
+   ],
+   "hybrid": [
+    [
+     "demo_sync_limits",
+     1
+    ]
+   ],
+   "old_text_visible": true,
+   "new_text_visible": false
+  },
+  {
+   "step": "reindex v1 again",
+   "index": {
+    "documents": 1,
+    "embedded_chunks": 0,
+    "skipped_unchanged": 1,
+    "removed_points": 0,
+    "points_total": 1,
+    "points_current": 1
+   },
+   "dense": [
+    [
+     "demo_sync_limits",
+     1
+    ]
+   ],
+   "hybrid": [
+    [
+     "demo_sync_limits",
+     1
+    ]
+   ],
+   "old_text_visible": true,
+   "new_text_visible": false
+  },
+  {
+   "step": "index v2 (v1 obsolete)",
+   "index": {
+    "documents": 1,
+    "embedded_chunks": 1,
+    "skipped_unchanged": 0,
+    "removed_points": 1,
+    "points_total": 1,
+    "points_current": 1
+   },
+   "dense": [
+    [
+     "demo_sync_limits",
+     2
+    ]
+   ],
+   "hybrid": [
+    [
+     "demo_sync_limits",
+     2
+    ]
+   ],
+   "old_text_visible": false,
+   "new_text_visible": true
+  },
+  {
+   "step": "reindex v2 again",
+   "index": {
+    "documents": 1,
+    "embedded_chunks": 0,
+    "skipped_unchanged": 1,
+    "removed_points": 0,
+    "points_total": 1,
+    "points_current": 1
+   },
+   "dense": [
+    [
+     "demo_sync_limits",
+     2
+    ]
+   ],
+   "hybrid": [
+    [
+     "demo_sync_limits",
+     2
+    ]
+   ],
+   "old_text_visible": false,
+   "new_text_visible": true
+  }
+ ],
+ "result": "ok"
+}

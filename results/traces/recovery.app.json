@@ -1,0 +1,63 @@
+{
+ "id": "9c54a893-e021-44d2-9be8-d973bfcfa636",
+ "kind": "confirm",
+ "conversation_id": null,
+ "namespace": "t-base1218145642-eval-17-a1",
+ "user_id": "alice",
+ "idempotency_key": "create-2",
+ "attempt": 1,
+ "content_hash": null,
+ "user_text": null,
+ "status": "completed",
+ "stop_reason": null,
+ "error": null,
+ "config_name": "baseline",
+ "config_version": "baseline-92e5270a64",
+ "trace_id": "aad416d46b51737e5c715ae435b54b49",
+ "answer_text": "{\"ticket_id\": \"T1000\", \"proposal_id\": \"8241cfb1-987c-4611-8bff-a18ffae82467\", \"status\": \"created\", \"domain_replay\": true, \"domain_attempts\": 2, \"replayed\": false}",
+ "partial_text": null,
+ "metrics": {
+  "total_ms": 314.7
+ },
+ "context_snapshot": null,
+ "created_at": "2026-12-18 14:57:40.362836+00:00",
+ "finished_at": "2026-12-18 14:57:40.678112+00:00",
+ "events": [
+  {
+   "kind": "tool_call",
+   "data": {
+    "ms": 311.8,
+    "tool": "create_ticket",
+    "result": {
+     "status": "open",
+     "priority": "P2",
+     "ticket_id": "T1000",
+     "service_id": "search"
+    },
+    "status": "ok",
+    "attempts": [
+     {
+      "ms": 4.4,
+      "code": "connection_lost",
+      "http": null,
+      "status": "error",
+      "attempt": 1
+     },
+     {
+      "ms": 2.1,
+      "replay": true,
+      "status": "ok",
+      "attempt": 2
+     }
+    ],
+    "arguments": {
+     "subject": "Поиск не находит файл",
+     "priority": "P2",
+     "service_id": "search",
+     "description": "Пользователь сообщает, что поиск не находит его файл. Сервис search в регионе eu работает штатно (status: operational, инцидентов нет). Тариф Aurora — Team, регион eu. Просьба проверить корректность индексации и поиска файла."
+    }
+   },
+   "at": "2026-12-18T14:57:40.676909+00:00"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+Initial test run
+...........................................                              [100%]
+43 passed in 6.87s
+domain  seed_tickets_inserted=0 tickets_total=3 api_tickets_kept=0
+index   documents=19 embedded_chunks=0 unchanged=19 points_total=19 points_current=19

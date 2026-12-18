@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+httpx
+psycopg[binary]
+psycopg-pool
+qdrant-client>=1.12,<1.13
+fastembed
+pyyaml
+jsonschema
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+pytest

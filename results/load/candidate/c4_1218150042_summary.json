@@ -1,0 +1,34 @@
+{
+ "config": "candidate",
+ "config_version": "candidate-17ff192c06",
+ "model": "qwen/qwen4-35b-a3b",
+ "concurrency": 4,
+ "namespace": "t-load-cand-c4-1218150042",
+ "warmup_requests": 4,
+ "requests": 10,
+ "successes": 10,
+ "errors": 0,
+ "error_kinds": [],
+ "ttft_client_ms": {
+  "p50": 1303.1,
+  "p95": 2892.7
+ },
+ "total_client_ms": {
+  "p50": 1884.55,
+  "p95": 3276.3
+ },
+ "provider_ttft_ms": {
+  "p50": 832.6,
+  "p95": 1765.6
+ },
+ "llm_queue_ms_p95": 0.0,
+ "wall_s": 6.44,
+ "throughput_rps": 1.552,
+ "success_rps": 1.552,
+ "llm_retries": 0,
+ "mean_output_tokens": 111.0,
+ "mean_answer_chars": 218.3,
+ "cost_usd_total": 0.00082,
+ "max_output_tokens": 400,
+ "error_rate": 0.0
+}

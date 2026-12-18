@@ -1,0 +1,113 @@
+{
+  "version": "tools-v1",
+  "tools": {
+    "search_knowledge": {
+      "description": "Поиск по базе знаний NimbusDesk. Возвращает только действующие документы, доступные пользователю.",
+      "arguments": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "minLength": 2, "maxLength": 300},
+          "top_k": {"type": "integer", "minimum": 1, "maximum": 8}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "results": {"type": "array"},
+          "index_version": {"type": "string"}
+        },
+        "required": ["results"]
+      }
+    },
+    "get_account": {
+      "description": "Тариф, регион и использование хранилища организации текущего пользователя. Организация определяется сервером по аутентификации.",
+      "arguments": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "tenant_id": {"type": "string"},
+          "name": {"type": "string"},
+          "plan": {"type": "string"},
+          "region": {"type": "string"},
+          "storage_used_gib": {"type": "number"},
+          "storage_limit_gib": {"type": "number"}
+        },
+        "required": ["tenant_id", "plan", "region"]
+      }
+    },
+    "get_service_status": {
+      "description": "Текущее состояние сервиса в регионе организации пользователя.",
+      "arguments": {
+        "type": "object",
+        "properties": {
+          "service_id": {"type": "string", "pattern": "^[a-z_]{2,32}$"}
+        },
+        "required": ["service_id"],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "service_id": {"type": "string"},
+          "region": {"type": "string"},
+          "status": {"type": "string", "enum": ["operational", "degraded", "outage"]},
+          "incident_id": {"type": ["string", "null"]},
+          "description": {"type": "string"}
+        },
+        "required": ["service_id", "region", "status"]
+      }
+    },
+    "get_ticket": {
+      "description": "Состояние обращения в поддержку. Доступно только владельцу обращения.",
+      "arguments": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string", "pattern": "^T[0-9]{1,6}$"}
+        },
+        "required": ["ticket_id"],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {"type": "string"},
+          "service_id": {"type": "string"},
+          "subject": {"type": "string"},
+          "description": {"type": "string"},
+          "priority": {"type": "string"},
+          "status": {"type": "string"}
+        },
+        "required": ["ticket_id", "status"]
+      }
+    },
+    "create_ticket": {
+      "description": "Готовит предложение обращения в поддержку. Обращение создаётся только после отдельного подтверждения пользователем.",
+      "arguments": {
+        "type": "object",
+        "properties": {
+          "service_id": {"type": "string", "enum": ["upload", "auth", "search"]},
+          "subject": {"type": "string", "minLength": 3, "maxLength": 120},
+          "description": {"type": "string", "minLength": 3, "maxLength": 2000},
+          "priority": {"type": "string", "enum": ["P1", "P2", "P3"]}
+        },
+        "required": ["service_id", "subject", "description", "priority"],
+        "additionalProperties": false
+      },
+      "result": {
+        "type": "object",
+        "properties": {
+          "proposal_id": {"type": "string"},
+          "content_hash": {"type": "string"},
+          "status": {"type": "string"}
+        },
+        "required": ["proposal_id", "content_hash", "status"]
+      }
+    }
+  }
+}

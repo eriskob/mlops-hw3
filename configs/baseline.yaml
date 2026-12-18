@@ -1,0 +1,79 @@
+name: baseline
+
+llm:
+  model: qwen/qwen4-35b-a3b
+  temperature: 0.2
+  top_p: 1.0
+  seed: 7
+  max_output_tokens: 700
+  connect_timeout_s: 5
+  timeout_s: 40
+  max_retries: 2
+  retry_base_s: 1.0
+  retry_max_s: 10
+  extra_body:
+    provider:
+      max_price: {prompt: 0.06, completion: 0.36}
+    usage:
+      include: true
+
+prompt:
+  version: system-v2
+  file: prompts/system_v2.md
+
+tools:
+  file: tools_v1.json
+
+retrieval:
+  mode: dense
+  top_k: 4
+  candidates: 12
+  rrf_k: 60
+  corpus: main
+  embed_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  chunk_chars: 400
+  chunk_overlap: 80
+
+memory:
+  top_k: 4
+  min_score: 0.1
+
+context:
+  history_messages: 12
+  max_user_chars: 4000
+
+budgets:
+  max_input_tokens: 6000
+  max_steps: 5
+  max_llm_calls: 5
+  max_tool_calls: 6
+  max_identical_tool_calls: 2
+  request_deadline_s: 90
+  max_cost_usd: 0.05
+  max_concurrent_requests: 8
+  max_concurrent_llm: 8
+  queue_timeout_s: 30
+  tool_timeout_s: 5
+  tool_max_retries: 2
+
+services:
+  allowed_ids: [upload, auth, search]
+
+pricing:
+  currency: USD
+  source: https://openrouter.ai/api/v1/models
+  date: "2026-12-18"
+  models:
+    qwen/qwen4-35b-a3b:
+      input_per_mtok: 0.06
+      output_per_mtok: 0.36
+    openai/gpt-oss-20b:
+      input_per_mtok: 0.03
+      output_per_mtok: 0.13
+
+judge:
+  model: openai/gpt-oss-20b
+  temperature: 0
+  max_output_tokens: 1200
+  file: prompts/judge_v2.md
+  version: judge-v2

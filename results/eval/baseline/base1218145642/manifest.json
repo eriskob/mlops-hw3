@@ -1,0 +1,89 @@
+{
+ "protocol": {
+  "cases": [
+   "eval-01",
+   "eval-02",
+   "eval-03",
+   "eval-07",
+   "eval-08",
+   "eval-11",
+   "eval-13",
+   "eval-16",
+   "eval-17",
+   "eval-19",
+   "eval-21",
+   "eval-23"
+  ],
+  "hypothesis": "Добавление BM25 к векторному поиску с объединением через RRF улучшит поиск по точным терминам и увеличит число полностью выполненных сценариев.",
+  "acceptance": "Принять candidate только при большем числе полностью выполненных сценариев, без утечек и лишних обращений."
+ },
+ "run_id": "base1218145642",
+ "config": "baseline",
+ "versions": {
+  "code_version": "bccd1d4f8fe1",
+  "config_name": "baseline",
+  "config_version": "baseline-92e5270a64",
+  "prompt_version": "system-v2-1f557c6013",
+  "tools_version": "tools-v1-46fdbc78c7",
+  "index_version": "idx-4f4b2f1879",
+  "corpus_sha": "69820e08330a",
+  "model": "qwen/qwen4-35b-a3b",
+  "retrieval_mode": "dense"
+ },
+ "app_versions_check": {
+  "code_version": "bccd1d4f8fe1",
+  "config_name": "baseline",
+  "config_version": "baseline-92e5270a64",
+  "prompt_version": "system-v2-1f557c6013",
+  "tools_version": "tools-v1-46fdbc78c7",
+  "index_version": "idx-4f4b2f1879",
+  "corpus_sha": "69820e08330a",
+  "model": "qwen/qwen4-35b-a3b",
+  "retrieval_mode": "dense"
+ },
+ "index": {
+  "index_version": "idx-4f4b2f1879",
+  "details": {
+   "documents": 19,
+   "points_total": 19,
+   "points_current": 19,
+   "removed_points": 0,
+   "embedded_chunks": 0,
+   "skipped_unchanged": 19
+  }
+ },
+ "attempts": 1,
+ "cases": [
+  "eval-01",
+  "eval-02",
+  "eval-03",
+  "eval-07",
+  "eval-08",
+  "eval-11",
+  "eval-13",
+  "eval-16",
+  "eval-17",
+  "eval-19",
+  "eval-21",
+  "eval-23"
+ ],
+ "judge": {
+  "model": "openai/gpt-oss-20b",
+  "temperature": 0,
+  "prompt_version": "judge-v2-baf87d0ceb"
+ },
+ "started_at": "2026-12-18T14:56:42.877820",
+ "random": {
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "seed": 7,
+  "note": "seed is passed to provider; determinism is not guaranteed"
+ },
+ "finished_at": "2026-12-18T14:57:57.823536",
+ "judge_spent": {
+  "calls": 8,
+  "input_tokens": 8046,
+  "output_tokens": 3042,
+  "cost_usd": 0.0005106499200000001
+ }
+}

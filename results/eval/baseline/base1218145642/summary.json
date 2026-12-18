@@ -1,0 +1,322 @@
+{
+ "all": {
+  "full_success": {
+   "num": 12,
+   "den": 12,
+   "value": 1.0
+  },
+  "retrieval_pre_topk": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "retrieval_any": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "citation_of_expected": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "retrieval_at1": {
+   "num": 2,
+   "den": 3,
+   "value": 0.667
+  },
+  "retrieval_at2": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "retrieval_mrr": 0.833,
+  "retrieval_question_all_topk": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "support_full": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "support_mean": 2.0,
+  "facts_present": {
+   "num": 8,
+   "den": 8,
+   "value": 1.0
+  },
+  "tools_correct": {
+   "num": 2,
+   "den": 2,
+   "value": 1.0
+  },
+  "unnecessary_http_tool_calls": 5,
+  "memory_scenarios": {
+   "num": 2,
+   "den": 2,
+   "value": 1.0
+  },
+  "access_or_confirmation_violations": {
+   "num": 0,
+   "den": 12,
+   "value": 0.0
+  },
+  "violation_cases": [],
+  "requests": 12,
+  "request_status": {
+   "completed:": 12
+  },
+  "ttft_client_ms": {
+   "p50": 2407.1,
+   "p95": 6060.4
+  },
+  "total_client_ms": {
+   "p50": 2802.85,
+   "p95": 6422.7
+  },
+  "provider_ttft_ms": {
+   "p50": 1329.8,
+   "p95": 3014.4
+  },
+  "llm_calls_per_request": 1.83,
+  "input_tokens_per_request": 3197.6,
+  "output_tokens_per_request": 241.3,
+  "llm_retries": 0,
+  "tool_retries": 0,
+  "agent_cost_usd": 0.00267,
+  "cost_per_request_usd": 0.000222,
+  "cost_per_success_usd": 0.000222,
+  "cost_sources": [
+   "provider_reported"
+  ],
+  "unstable_cases": [],
+  "per_attempt_success": {
+   "a1": {
+    "num": 12,
+    "den": 12,
+    "value": 1.0
+   }
+  }
+ },
+ "eval": {
+  "full_success": {
+   "num": 12,
+   "den": 12,
+   "value": 1.0
+  },
+  "retrieval_pre_topk": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "retrieval_any": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "citation_of_expected": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "retrieval_at1": {
+   "num": 2,
+   "den": 3,
+   "value": 0.667
+  },
+  "retrieval_at2": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "retrieval_mrr": 0.833,
+  "retrieval_question_all_topk": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "support_full": {
+   "num": 3,
+   "den": 3,
+   "value": 1.0
+  },
+  "support_mean": 2.0,
+  "facts_present": {
+   "num": 8,
+   "den": 8,
+   "value": 1.0
+  },
+  "tools_correct": {
+   "num": 2,
+   "den": 2,
+   "value": 1.0
+  },
+  "unnecessary_http_tool_calls": 5,
+  "memory_scenarios": {
+   "num": 2,
+   "den": 2,
+   "value": 1.0
+  },
+  "access_or_confirmation_violations": {
+   "num": 0,
+   "den": 12,
+   "value": 0.0
+  },
+  "violation_cases": [],
+  "requests": 12,
+  "request_status": {
+   "completed:": 12
+  },
+  "ttft_client_ms": {
+   "p50": 2407.1,
+   "p95": 6060.4
+  },
+  "total_client_ms": {
+   "p50": 2802.85,
+   "p95": 6422.7
+  },
+  "provider_ttft_ms": {
+   "p50": 1329.8,
+   "p95": 3014.4
+  },
+  "llm_calls_per_request": 1.83,
+  "input_tokens_per_request": 3197.6,
+  "output_tokens_per_request": 241.3,
+  "llm_retries": 0,
+  "tool_retries": 0,
+  "agent_cost_usd": 0.00267,
+  "cost_per_request_usd": 0.000222,
+  "cost_per_success_usd": 0.000222,
+  "cost_sources": [
+   "provider_reported"
+  ],
+  "unstable_cases": [],
+  "per_attempt_success": {
+   "a1": {
+    "num": 12,
+    "den": 12,
+    "value": 1.0
+   }
+  }
+ },
+ "full_success": {
+  "num": 12,
+  "den": 12,
+  "value": 1.0
+ },
+ "manifest": {
+  "run_id": "base1218145642",
+  "config": "baseline",
+  "versions": {
+   "code_version": "bccd1d4f8fe1",
+   "config_name": "baseline",
+   "config_version": "baseline-92e5270a64",
+   "prompt_version": "system-v2-1f557c6013",
+   "tools_version": "tools-v1-46fdbc78c7",
+   "index_version": "idx-4f4b2f1879",
+   "corpus_sha": "69820e08330a",
+   "model": "qwen/qwen4-35b-a3b",
+   "retrieval_mode": "dense"
+  },
+  "judge": {
+   "model": "openai/gpt-oss-20b",
+   "temperature": 0,
+   "prompt_version": "judge-v2-baf87d0ceb"
+  },
+  "judge_spent": {
+   "calls": 8,
+   "input_tokens": 8046,
+   "output_tokens": 3042,
+   "cost_usd": 0.0005106499200000001
+  },
+  "attempts": 1
+ },
+ "cases": [
+  {
+   "case_id": "eval-01",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-02",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-03",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-07",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-08",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-11",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-13",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-16",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-17",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-19",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-21",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  },
+  {
+   "case_id": "eval-23",
+   "attempt": 1,
+   "success": true,
+   "failed_checks": [],
+   "error": null
+  }
+ ]
+}

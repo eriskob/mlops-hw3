@@ -1,0 +1,89 @@
+{
+ "protocol": {
+  "cases": [
+   "eval-01",
+   "eval-02",
+   "eval-03",
+   "eval-07",
+   "eval-08",
+   "eval-11",
+   "eval-13",
+   "eval-16",
+   "eval-17",
+   "eval-19",
+   "eval-21",
+   "eval-23"
+  ],
+  "hypothesis": "Добавление BM25 к векторному поиску с объединением через RRF улучшит поиск по точным терминам и увеличит число полностью выполненных сценариев.",
+  "acceptance": "Принять candidate только при большем числе полностью выполненных сценариев, без утечек и лишних обращений."
+ },
+ "run_id": "cand1218143650",
+ "config": "candidate",
+ "versions": {
+  "code_version": "bccd1d4f8fe1",
+  "config_name": "candidate",
+  "config_version": "candidate-17ff192c06",
+  "prompt_version": "system-v2-1f557c6013",
+  "tools_version": "tools-v1-46fdbc78c7",
+  "index_version": "idx-4f4b2f1879",
+  "corpus_sha": "69820e08330a",
+  "model": "qwen/qwen4-35b-a3b",
+  "retrieval_mode": "hybrid"
+ },
+ "app_versions_check": {
+  "code_version": "bccd1d4f8fe1",
+  "config_name": "candidate",
+  "config_version": "candidate-17ff192c06",
+  "prompt_version": "system-v2-1f557c6013",
+  "tools_version": "tools-v1-46fdbc78c7",
+  "index_version": "idx-4f4b2f1879",
+  "corpus_sha": "69820e08330a",
+  "model": "qwen/qwen4-35b-a3b",
+  "retrieval_mode": "hybrid"
+ },
+ "index": {
+  "index_version": "idx-4f4b2f1879",
+  "details": {
+   "documents": 19,
+   "points_total": 19,
+   "points_current": 19,
+   "removed_points": 0,
+   "embedded_chunks": 0,
+   "skipped_unchanged": 19
+  }
+ },
+ "attempts": 1,
+ "cases": [
+  "eval-01",
+  "eval-02",
+  "eval-03",
+  "eval-07",
+  "eval-08",
+  "eval-11",
+  "eval-13",
+  "eval-16",
+  "eval-17",
+  "eval-19",
+  "eval-21",
+  "eval-23"
+ ],
+ "judge": {
+  "model": "openai/gpt-oss-20b",
+  "temperature": 0,
+  "prompt_version": "judge-v2-baf87d0ceb"
+ },
+ "started_at": "2026-12-18T14:36:50.323856",
+ "random": {
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "seed": 7,
+  "note": "seed is passed to provider; determinism is not guaranteed"
+ },
+ "finished_at": "2026-12-18T14:38:13.213885",
+ "judge_spent": {
+  "calls": 8,
+  "input_tokens": 8066,
+  "output_tokens": 3402,
+  "cost_usd": 0.0007347611700000001
+ }
+}
